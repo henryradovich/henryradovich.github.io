@@ -1,1 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  ============================================================
+  HOW TO USE THIS FILE
+  ============================================================
+  This is a single-page personal website, ready for GitHub Pages.
 
+  To make it yours, search for the word EDIT in this file and
+  update each spot. The main things to change:
+    1. Your name, title, and intro          (search: EDIT: hero)
+    2. About text + skills                  (search: EDIT: about)
+    3. Resume link + experience timeline     (search: EDIT: resume)
+    4. Your three (or more) projects         (search: EDIT: project)
+    5. Contact links (email, GitHub, etc.)   (search: EDIT: contact)
+    6. Page title + meta description below   (search: EDIT: meta)
+
+  TO PUBLISH ON GITHUB PAGES:
+    1. Create a repo named exactly  <your-username>.github.io
+    2. Put this file in the repo root and rename it to index.html
+    3. (Optional) Add a resume.pdf file in the same folder — the
+       "Download Resume" button already links to resume.pdf
+    4. Push to GitHub, then go to Settings > Pages and confirm the
+       source is "Deploy from branch" > main > / (root)
+    5. Your site will be live at https://<your-username>.github.io
+
+  If you'd rather host the site at a project repo instead of your
+  root username.github.io repo, go to Settings > Pages on that repo
+  and pick the branch/folder to deploy — no code changes needed.
+  ============================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT: meta — update title and description -->
+<title>Henry Radovich — Portfolio</title>
+<meta name="description" content="Your Name — software developer. Resume, projects, and contact information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F6F5F1;
+    --bg-deep: #EBE9E3;
+    --line: #1C1B18;
+    --line-dim: rgba(28,27,24,0.14);
+    --line-dimmer: rgba(28,27,24,0.055);
+    --paper: #FFFFFF;
+    --paper-dim: #E8E6E0;
+    --ink: #1C1B18;
+    --muted: #726F68;
+    --accent: #1C1B18;
+    --accent-dim: #45423C;
+    --gap: clamp(1.25rem, 3vw, 2.5rem);
+    --maxw: 1120px;
+    --radius: 3px;
+  }
+
+  *, *::before, *::after{ box-sizing: border-box; }
+  html{ scroll-behavior: auto; }
+  @media (prefers-reduced-motion: no-preference){
+    html{ scroll-behavior: smooth; }
+  }
+
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--bg), var(--bg)),
+      repeating-linear-gradient(0deg, var(--line-dimmer) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, var(--line-dimmer) 0 1px, transparent 1px 40px);
+    color: var(--line);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3{
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    margin: 0;
+    color: var(--line);
+    letter-spacing: 0;
+  }
+
+  a{ color: inherit; }
+  img{ max-width: 100%; display:block; }
+
+  .mono{ font-family: 'Cormorant Garamond', monospace; }
+
+  .eyebrow{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display:flex;
+    align-items:center;
+    gap: 0.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 1.6em;
+    height: 1px;
+    background: var(--accent);
+    display:inline-block;
+  }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding-inline: var(--gap);
+  }
+
+  /* Skip link */
+  .skip-link{
+    position:absolute; left:-999px; top:auto;
+    background: var(--accent); color:#fff;
+    padding: 0.6em 1em; z-index: 999;
+    font-family:'Cormorant Garamond',serif; font-size:0.8rem;
+  }
+  .skip-link:focus{ left: var(--gap); top: var(--gap); }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Nav ---------- */
+  header.site-nav{
+    position: sticky; top:0; z-index: 50;
+    backdrop-filter: blur(10px);
+    background: rgba(246,245,241,0.86);
+    border-bottom: 1px solid var(--line-dim);
+  }
+  .nav-inner{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0.9rem var(--gap);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    display:flex; align-items:center; gap:0.65em;
+    text-decoration:none;
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700; font-size:1.05rem; letter-spacing: 0.06em;
+  }
+  .brand .mark{
+    width: 26px; height:26px; border:1px solid var(--line);
+    border-radius:50%; position:relative; flex:none;
+  }
+  .brand .mark::before, .brand .mark::after{
+    content:""; position:absolute; background: var(--accent);
+  }
+  .brand .mark::before{ left:50%; top:4px; bottom:4px; width:1px; transform:translateX(-50%);}
+  .brand .mark::after{ top:50%; left:4px; right:4px; height:1px; transform:translateY(-50%);}
+
+  nav.links{ display:flex; align-items:center; gap: 1.9rem; }
+  nav.links a{
+    text-decoration:none; font-family:'Cormorant Garamond',serif;
+    font-weight: 500; font-size: 0.9rem; letter-spacing:0.09em; text-transform:uppercase;
+    color: var(--line); opacity:0.85; padding: 0.3em 0; position:relative;
+  }
+  nav.links a:hover{ opacity:1; }
+  nav.links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px;
+    background: var(--accent); transform: scaleX(0); transform-origin:left;
+    transition: transform .2s ease;
+  }
+  nav.links a:hover::after{ transform: scaleX(1); }
+
+  .nav-cta{
+    border:1px solid var(--accent) !important; color:var(--accent) !important;
+    padding: 0.5em 0.9em !important; border-radius: var(--radius);
+  }
+  .nav-cta:hover{ background: var(--accent); color:#fff !important; }
+
+  .nav-toggle{
+    display:none; background:none; border:1px solid var(--line-dim); color: var(--line);
+    width:38px; height:38px; border-radius: var(--radius); cursor:pointer;
+    align-items:center; justify-content:center;
+  }
+  .nav-toggle svg{ width:18px; height:18px; }
+
+  @media (max-width: 760px){
+    nav.links{
+      position:absolute; top:100%; left:0; right:0;
+      background: var(--bg-deep); flex-direction:column; align-items:flex-start;
+      padding: 1.2rem var(--gap) 1.6rem; gap:1.1rem;
+      border-bottom: 1px solid var(--line-dim);
+      display:none;
+    }
+    nav.links.open{ display:flex; }
+    .nav-toggle{ display:inline-flex; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width: var(--maxw); margin:0 auto; padding: clamp(3rem,8vw,6.5rem) var(--gap) clamp(2.5rem,6vw,4rem);
+    position:relative;
+  }
+  .reg{ position:relative; }
+  .reg::before, .reg::after{
+    content:""; position:absolute; width:18px; height:18px;
+    border-color: var(--accent); border-style:solid; opacity:0.9;
+  }
+  .reg::before{ top:-10px; left:-10px; border-width: 2px 0 0 2px; }
+  .reg::after{ bottom:-10px; right:-10px; border-width: 0 2px 2px 0; }
+
+  .hero-title{
+    font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+    line-height: 1.03;
+    margin: 0.7rem 0 1rem;
+  }
+  .hero-title .accent-dot{ color: var(--accent); }
+  .hero-role{
+    font-family:'Cormorant Garamond',serif; font-style: italic; color: var(--muted);
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem); margin-bottom: 1.5rem;
+  }
+  .hero-copy{ max-width: 56ch; color: var(--line); opacity:0.9; font-size: 1.05rem; }
+
+  .hero-actions{ display:flex; flex-wrap:wrap; gap: 0.85rem; margin-top: 2.1rem; }
+
+  .btn{
+    font-family:'Cormorant Garamond',serif; font-weight:500; font-size:0.92rem;
+    letter-spacing:0.06em; text-transform:uppercase; text-decoration:none;
+    padding: 0.85em 1.3em; border-radius: var(--radius); display:inline-flex; align-items:center; gap:0.6em;
+    border:1px solid var(--line-dim); transition: all .18s ease;
+  }
+  .btn-primary{ background: var(--accent); border-color: var(--accent); color:#fff; }
+  .btn-primary:hover{ background: var(--accent-dim); border-color: var(--accent-dim); }
+  .btn-ghost{ color: var(--line); }
+  .btn-ghost:hover{ border-color: var(--line); }
+
+  .hero-frame{
+    margin-top: 3rem; padding-top: 2.4rem; border-top: 1px dashed var(--line-dim);
+    display:flex; gap: 2.4rem; flex-wrap:wrap; align-items:center;
+  }
+  .avatar-frame{
+    width: 96px; height:96px; border:1px solid var(--line-dim); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .avatar-frame svg{ width:52px; height:52px; stroke: var(--muted); fill:none; stroke-width:1.4; }
+  .avatar-note{ font-family:'Cormorant Garamond',serif; font-style: italic; font-size: 0.85rem; color: var(--muted); max-width: 30ch; }
+  .avatar-note b{ color: var(--line); }
+
+  /* ---------- Sheets (generic section shell) ---------- */
+  .sheet{
+    max-width: var(--maxw); margin: 0 auto; padding: clamp(3rem,6vw,4.5rem) var(--gap);
+    border-top: 1px solid var(--line-dim);
+  }
+  .sheet-head{ margin-bottom: 2.2rem; }
+  .sheet-title{ font-size: clamp(1.5rem, 3vw, 2rem); margin-top:0.5rem; }
+
+  .reveal{ opacity:0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.is-visible{ opacity:1; transform:none; }
+
+  /* ---------- About ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem,4vw,3.5rem); align-items:start; }
+  @media (max-width:800px){ .about-grid{ grid-template-columns: 1fr; } }
+  .about-copy p{ margin: 0 0 1.1em; opacity:0.92; }
+  .about-copy p:last-child{ margin-bottom:0; }
+
+  .spec-list{ list-style:none; margin:0; padding:0; }
+  .spec-list li{
+    display:flex; align-items:baseline; gap:0.75em;
+    padding: 0.65em 0; border-bottom: 1px solid var(--line-dimmer);
+    font-size: 0.92rem;
+  }
+  .spec-label{
+    font-family:'Cormorant Garamond',serif; font-weight:500; font-size:0.85rem; letter-spacing:0.08em;
+    text-transform:uppercase; color: var(--muted); flex:none; width: 9.5em;
+  }
+  .spec-value{ color: var(--line); opacity:0.92; }
+
+  /* ---------- Resume ---------- */
+  .resume-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.2rem; margin-bottom: 2.6rem; }
+  .resume-actions{ display:flex; gap:0.85rem; flex-wrap:wrap; }
+
+  .timeline{ list-style:none; margin:0; padding:0; border-left: 1px solid var(--line-dim); }
+  .timeline li{ position:relative; padding: 0 0 2.1rem 1.9rem; }
+  .timeline li:last-child{ padding-bottom:0; }
+  .timeline li::before{
+    content:""; position:absolute; left:-5px; top:0.35em;
+    width:9px; height:9px; border-radius:50%; background: var(--accent);
+  }
+  .tl-meta{ font-family:'Cormorant Garamond',serif; font-style: italic; font-size:0.9rem; color: var(--muted); letter-spacing:0.03em; text-transform:uppercase; }
+  .tl-title{ font-size:1.08rem; font-weight:700; margin: 0.25em 0 0.15em; }
+  .tl-org{ color: var(--muted); font-size:0.92rem; margin-bottom:0.5em; }
+  .tl-desc{ opacity:0.88; font-size:0.95rem; max-width: 62ch; }
+
+  /* ---------- Projects ---------- */
+  .project-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  @media (max-width: 900px){ .project-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 620px){ .project-grid{ grid-template-columns: 1fr; } }
+
+  .card{
+    background: var(--paper); color: var(--ink); border-radius: var(--radius);
+    overflow:hidden; display:flex; flex-direction:column; position:relative;
+    border: 1px solid var(--line-dim); transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{ transform: translateY(-3px); box-shadow: 0 14px 28px rgba(28,27,24,0.14); }
+  .card::before, .card::after{ content:""; position:absolute; width:14px; height:14px; border-color: var(--ink); border-style:solid; opacity:0.22; }
+  .card::before{ top:8px; left:8px; border-width:1.5px 0 0 1.5px; }
+  .card::after{ bottom:8px; right:8px; border-width:0 1.5px 1.5px 0; }
+
+  .card-face{
+    height: 128px; position:relative;
+    background:
+      repeating-linear-gradient(135deg, var(--paper-dim) 0 2px, transparent 2px 14px),
+      var(--paper);
+    display:flex; align-items:center; justify-content:flex-end; padding: 0.8rem 1rem;
+  }
+  .card-face span{
+    font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:700;
+    color: rgba(28,27,24,0.16);
+  }
+  .card-body{ padding: 1.3rem 1.3rem 1.5rem; display:flex; flex-direction:column; gap:0.7rem; flex:1; }
+  .card-body h3{ color: var(--ink); font-size:1.12rem; }
+  .card-body p{ margin:0; font-size:0.9rem; opacity:0.85; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:auto; padding-top:0.4rem; }
+  .tag{
+    font-family:'Cormorant Garamond',serif; font-weight:500; font-size:0.78rem; letter-spacing:0.02em;
+    text-transform:uppercase; padding: 0.3em 0.6em; border:1px solid rgba(28,27,24,0.20);
+    border-radius: 2px; color: var(--ink); opacity:0.75;
+  }
+  .card-links{ display:flex; gap:1.1rem; padding-top:0.3rem; }
+  .card-links a{
+    font-family:'Cormorant Garamond',serif; font-weight:500; font-size:0.9rem; text-decoration:none;
+    color: var(--accent-dim); border-bottom: 1px solid transparent;
+  }
+  .card-links a:hover{ border-bottom-color: var(--accent-dim); }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+  @media (max-width:700px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  .contact-list{ list-style:none; margin:0; padding:0; }
+  .contact-list li{
+    display:flex; align-items:center; gap: 1rem; padding: 0.9em 0;
+    border-bottom: 1px solid var(--line-dimmer);
+  }
+  .contact-list .clabel{
+    font-family:'Cormorant Garamond',serif; font-weight:500; font-size:0.85rem; letter-spacing:0.08em;
+    text-transform:uppercase; color: var(--muted); width:6.5em; flex:none;
+  }
+  .contact-list a{ text-decoration:none; font-size:0.98rem; }
+  .contact-list a:hover{ color: var(--accent); }
+  .copy-btn{
+    margin-left:auto; background:none; border:1px solid var(--line-dim); color: var(--muted);
+    font-family:'Cormorant Garamond',serif; font-weight:500; font-size:0.78rem; letter-spacing:0.04em; text-transform:uppercase;
+    padding: 0.35em 0.6em; border-radius:2px; cursor:pointer; flex:none;
+  }
+  .copy-btn:hover{ color: var(--line); border-color: var(--line); }
+
+  .availability{ font-size:0.92rem; opacity:0.85; max-width: 40ch; }
+  .availability .dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background: var(--ink); margin-right:0.5em; }
+
+  /* ---------- Title block footer ---------- */
+  footer{ border-top: 1px solid var(--line-dim); background: var(--bg-deep); }
+  .title-block{
+    max-width: var(--maxw); margin:0 auto; padding: 1.8rem var(--gap);
+    display:flex; flex-wrap:wrap; gap: 1.6rem 2.4rem; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:0.8rem;
+    color: var(--muted); letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .title-block div span{ display:block; color: var(--line); font-size:0.95rem; margin-top:0.2em; text-transform:none; letter-spacing:0; }
+  .title-block{ align-items:flex-end; justify-content:space-between; }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .card{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <!-- EDIT: hero — swap initials -->
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>YOUR INITIALS</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#resume">Resume</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero reg" id="top">
+    <p class="eyebrow">SHEET 00 — COVER</p>
+    <!-- EDIT: hero — name, role, and intro copy -->
+    <h1 class="hero-title">Your Name<span class="accent-dot">.</span></h1>
+    <p class="hero-role">Software Developer · Building [things you build]</p>
+    <p class="hero-copy">
+      I'm a developer who [what you do — e.g. "builds fast, accessible web apps"].
+      Currently [what you're working on or looking for]. This site collects my
+      resume, a few projects I'm proud of, and the best ways to reach me.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <!-- EDIT: resume — link this to your resume file -->
+      <a class="btn btn-ghost" href="resume.pdf" download>Download résumé</a>
+    </div>
+
+    <div class="hero-frame">
+      <div class="avatar-frame" aria-hidden="true">
+        <!-- Simple line-drawn placeholder avatar. Replace with an <img> tag if you'd like a real photo. -->
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="22" r="12"/><path d="M10 56c2-14 12-20 22-20s20 6 22 20"/></svg>
+      </div>
+      <p class="avatar-note"><b>ADD A PHOTO —</b> replace the .avatar-frame block above with
+        <br><code>&lt;img src="photo.jpg" alt="Your Name"&gt;</code></p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="sheet reveal" id="about">
+    <div class="sheet-head">
+      <p class="eyebrow">SHEET 01 — ABOUT</p>
+      <h2 class="sheet-title">A little about me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy">
+        <!-- EDIT: about — replace with your own bio, 2-3 short paragraphs -->
+        <p>
+          Write a couple of paragraphs here about who you are, what you work on,
+          and what got you into it. Keep it conversational — this is the part
+          people read to get a sense of you beyond the résumé.
+        </p>
+        <p>
+          You can mention what you're focused on right now, the kind of problems
+          you like solving, or a bit of your background (school, previous roles,
+          self-taught path — whatever's relevant).
+        </p>
+      </div>
+      <ul class="spec-list">
+        <!-- EDIT: about — update these skill rows (add/remove <li> as needed) -->
+        <li><span class="spec-label">Languages</span><span class="spec-value">JavaScript, Python, ...</span></li>
+        <li><span class="spec-label">Frameworks</span><span class="spec-value">React, Node.js, ...</span></li>
+        <li><span class="spec-label">Tools</span><span class="spec-value">Git, Docker, ...</span></li>
+        <li><span class="spec-label">Currently</span><span class="spec-value">Learning / building ...</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= RESUME ================= -->
+  <section class="sheet reveal" id="resume">
+    <div class="resume-top">
+      <div class="sheet-head" style="margin-bottom:0;">
+        <p class="eyebrow">SHEET 02 — RESUME</p>
+        <h2 class="sheet-title">Experience & education</h2>
+      </div>
+      <div class="resume-actions">
+        <!-- EDIT: resume — same file as the hero button -->
+        <a class="btn btn-primary" href="resume.pdf" download>Download résumé (PDF)</a>
+      </div>
+    </div>
+
+    <ol class="timeline">
+      <!-- EDIT: resume — duplicate an <li> block for each role / degree, most recent first -->
+      <li>
+        <p class="tl-meta mono">2024 — Present</p>
+        <h3 class="tl-title">Job Title</h3>
+        <p class="tl-org">Company Name · Location</p>
+        <p class="tl-desc">One or two lines on what you did and the impact it had. Lead with results where you can.</p>
+      </li>
+      <li>
+        <p class="tl-meta mono">2022 — 2024</p>
+        <h3 class="tl-title">Previous Job Title</h3>
+        <p class="tl-org">Company Name · Location</p>
+        <p class="tl-desc">Same idea — what the role was and what you accomplished.</p>
+      </li>
+      <li>
+        <p class="tl-meta mono">2018 — 2022</p>
+        <h3 class="tl-title">Degree / Certification</h3>
+        <p class="tl-org">School Name</p>
+        <p class="tl-desc">Field of study, honors, or relevant coursework if worth mentioning.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="sheet reveal" id="projects">
+    <div class="sheet-head">
+      <p class="eyebrow">SHEET 03 — PROJECTS</p>
+      <h2 class="sheet-title">Selected work</h2>
+    </div>
+
+    <div class="project-grid">
+      <!-- EDIT: project — repeat this .card block for each project -->
+      <article class="card">
+        <div class="card-face" aria-hidden="true"><span>01</span></div>
+        <div class="card-body">
+          <h3>Project Name</h3>
+          <p>One or two sentences on what it does and why you built it.</p>
+          <div class="tag-row">
+            <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span>
+          </div>
+          <div class="card-links">
+            <a href="#" target="_blank" rel="noopener">Code →</a>
+            <a href="#" target="_blank" rel="noopener">Live demo →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-face" aria-hidden="true"><span>02</span></div>
+        <div class="card-body">
+          <h3>Project Name</h3>
+          <p>One or two sentences on what it does and why you built it.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">Flask</span>
+          </div>
+          <div class="card-links">
+            <a href="#" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-face" aria-hidden="true"><span>03</span></div>
+        <div class="card-body">
+          <h3>Project Name</h3>
+          <p>One or two sentences on what it does and why you built it.</p>
+          <div class="tag-row">
+            <span class="tag">TypeScript</span><span class="tag">Next.js</span>
+          </div>
+          <div class="card-links">
+            <a href="#" target="_blank" rel="noopener">Code →</a>
+            <a href="#" target="_blank" rel="noopener">Live demo →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="sheet reveal" id="contact">
+    <div class="sheet-head">
+      <p class="eyebrow">SHEET 04 — CONTACT</p>
+      <h2 class="sheet-title">Get in touch</h2>
+    </div>
+    <div class="contact-grid">
+      <ul class="contact-list">
+        <!-- EDIT: contact — update each link -->
+        <li>
+          <span class="clabel">Email</span>
+          <a id="emailLink" href="mailto:you@example.com">you@example.com</a>
+          <button class="copy-btn" id="copyEmailBtn" type="button">Copy</button>
+        </li>
+        <li>
+          <span class="clabel">GitHub</span>
+          <a href="https://github.com/your-username" target="_blank" rel="noopener">github.com/your-username</a>
+        </li>
+        <li>
+          <span class="clabel">LinkedIn</span>
+          <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener">linkedin.com/in/your-profile</a>
+        </li>
+      </ul>
+      <div>
+        <p class="availability"><span class="dot" aria-hidden="true"></span>
+          <!-- EDIT: contact — your current availability / location -->
+          Based in Your City · Open to new opportunities
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="title-block">
+    <!-- EDIT: contact — this footer acts like a drawing title block; fill in your info -->
+    <div>NAME<span>Your Name</span></div>
+    <div>ROLE<span>Software Developer</span></div>
+    <div>SHEET<span>00–04</span></div>
+    <div>REV<span id="footerYear">2026</span></div>
+    <div>BUILT WITH<span>GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Copy email to clipboard
+  var copyBtn = document.getElementById('copyEmailBtn');
+  var emailLink = document.getElementById('emailLink');
+  copyBtn.addEventListener('click', function(){
+    var email = emailLink.textContent.trim();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(email).then(function(){
+        copyBtn.textContent = 'Copied';
+        setTimeout(function(){ copyBtn.textContent = 'Copy'; }, 1800);
+      }).catch(function(){ /* clipboard unavailable, no-op */ });
+    }
+  });
+
+  // Scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  // Footer year
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
