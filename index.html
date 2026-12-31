@@ -237,13 +237,21 @@
     margin-top: 3rem; padding-top: 2.4rem; border-top: 1px dashed var(--line-dim);
     display:flex; gap: 2.4rem; flex-wrap:wrap; align-items:center;
   }
-  .avatar-frame{
-    width: 96px; height:96px; border:1px solid var(--line-dim); border-radius:50%;
-    display:flex; align-items:center; justify-content:center; flex:none;
-  }
-  .avatar-frame svg{ width:52px; height:52px; stroke: var(--muted); fill:none; stroke-width:1.4; }
-  .avatar-note{ font-family:'Cormorant Garamond',serif; font-style: italic; font-size: 0.85rem; color: var(--muted); max-width: 30ch; }
-  .avatar-note b{ color: var(--line); }
+.avatar-frame {
+    width: 180px;
+    height: 180px;
+    border: 1px solid var(--line-dim);
+    border-radius: 50%;
+    overflow: hidden;
+    flex: none;
+}
+
+.avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
 
   /* ---------- Sheets (generic section shell) ---------- */
   .sheet{
